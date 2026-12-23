@@ -24,14 +24,13 @@ An end-to-end, automated deployment and monitoring platform on AWS, demonstratin
 - [Getting Started](#-getting-started)
 - [CI/CD Pipeline](#-cicd-pipeline)
 - [Monitoring & Observability](#-monitoring--observability)
-- [Roadmap](#-roadmap)
-- [Lessons Learned](#-lessons-learned)
+- [Production Hardening Considerations](#-production-hardening-considerations)
 
 ---
 
 ## 🎯 Overview
 
-This project is a **hands-on learning journey** through cloud-native technologies, building a production-grade deployment pipeline from scratch. It demonstrates practical experience with containerization, Infrastructure as Code, Kubernetes orchestration, CI/CD automation, and observability. 
+This project is a **hands-on learning journey** through cloud-native technologies, building a production-grade deployment pipeline from scratch. It demonstrates practical experience with containerization, Infrastructure as Code, Kubernetes orchestration, CI/CD automation, and observability.
 
 ### Key Highlights
 
@@ -67,7 +66,7 @@ This project is a **hands-on learning journey** through cloud-native technologie
 │  │   │  │  ┌─────────────────────────────────────┐     │  │              │  │
 │  │   │  │  │        Managed Node Group           │     │  │              │  │
 │  │   │  │  │  ┌─────────┐    ┌───────────────┐   │     │  │              │  │
-│  │   │  │  │  │   App   │    │  Prometheus   │   │     │  │              │  │
+│  │   │  │  │  │   App   │    │ Prometheus    │   │     │  │              │  │
 │  │   │  │  │  │  Pods   │    │  & Grafana    │   │     │  │              │  │
 │  │   │  │  │  └─────────┘    └───────────────┘   │     │  │              │  │
 │  │   │  │  └─────────────────────────────────────┘     │  │              │  │
@@ -111,23 +110,23 @@ This project is a **hands-on learning journey** through cloud-native technologie
 
 ```
 Cloud-Native-Platform/
-├── . github/
+├── .github/
 │   └── workflows/
-│       ├── ci. yaml           # Build & push Docker images to ECR
-│       └── cd.yaml           # Deploy to EKS cluster
+│       ├── ci.yaml            # Build & push Docker images to ECR
+│       └── cd.yaml            # Deploy to EKS cluster
 ├── app/
-│   ├── Dockerfile            # Container definition
-│   ├── main. py               # Flask application
-│   └── requirements.txt      # Python dependencies
+│   ├── Dockerfile             # Container definition
+│   ├── main.py                # Flask application
+│   └── requirements.txt       # Python dependencies
 ├── k8s/
-│   ├── deployment.yaml       # Kubernetes Deployment manifest
-│   └── service.yaml          # Kubernetes Service (LoadBalancer)
+│   ├── deployment.yaml        # Kubernetes Deployment manifest
+│   └── service.yaml           # Kubernetes Service (LoadBalancer)
 ├── terraform/
-│   ├── main.tf               # VPC, ECR, EKS, IAM resources
-│   ├── monitoring.tf         # Prometheus/Grafana Helm release
-│   ├── providers.tf          # AWS & Helm provider configuration
-│   ├── variables.tf          # Input variables
-│   └── outputs. tf            # Terraform outputs
+│   ├── main.tf                # VPC, ECR, EKS, IAM resources
+│   ├── monitoring.tf          # Prometheus/Grafana Helm release
+│   ├── providers.tf           # AWS & Helm provider configuration
+│   ├── variables.tf           # Input variables
+│   └── outputs.tf             # Terraform outputs
 └── README.md
 ```
 
@@ -265,17 +264,17 @@ kubectl port-forward -n monitoring svc/prometheus-grafana 3000:80
 
 ---
 
-## 🗺 Roadmap
+## 🗺 Production Hardening Considerations
 
 Future enhancements planned for this project:
 
-- [ ] **Slack Integration**: Prometheus Alertmanager → Slack webhook for alerts
-- [ ] **HashiCorp Vault**: Secrets management and rotation
-- [ ] **AWS OIDC**:  Migrate from long-lived credentials to OIDC-based authentication
-- [ ] **AWS Load Balancer Controller**: Migrate from classic NLB annotation
-- [ ] **Remote State**: Terraform state in S3 with DynamoDB locking
-- [ ] **EKS Auto Mode**: Evaluate managed node auto-scaling options
-- [ ] **Private Endpoint**: Enable private EKS endpoint with SSM access
+- **Slack Integration**: Prometheus Alertmanager → Slack webhook for alerts
+- **HashiCorp Vault**: Secrets management and rotation
+- **AWS OIDC**:  Migrate from long-lived credentials to OIDC-based authentication
+- **AWS Load Balancer Controller**: Migrate from classic NLB annotation
+- **Remote State**: Terraform state in S3 with DynamoDB locking
+- **EKS Auto Mode**: Evaluate managed node auto-scaling options
+- **Private Endpoint**: Enable private EKS endpoint with SSM access
 
 ---
 
